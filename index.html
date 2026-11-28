@@ -126,6 +126,26 @@
         </div>
     </header>
 
+    <!-- Banner: dibuka dari browser bawaan aplikasi (X / Instagram / TikTok / FB) -->
+    <div id="inapp-banner" class="hidden bg-amber-500 text-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center gap-2.5">
+            <p class="text-xs sm:text-sm font-semibold flex-1">⚠️ Kamu membuka app ini dari browser bawaan aplikasi (X, Instagram, TikTok, dll). Di sini <b>unduhan dan penyimpanan bisa gagal</b>. Buka di Chrome supaya lancar.</p>
+            <div class="flex gap-2 shrink-0">
+                <a id="btn-open-chrome" href="#" class="px-3.5 py-2 rounded-lg bg-slate-950 text-white text-xs font-bold">Buka di Chrome</a>
+                <button id="btn-copy-link" type="button" class="px-3.5 py-2 rounded-lg bg-white/80 text-slate-950 text-xs font-bold">Salin link</button>
+                <button id="btn-dismiss-inapp" type="button" class="px-2.5 py-2 rounded-lg text-slate-950 text-xs font-bold" aria-label="Tutup">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner: jatah harian habis (semua mode) -->
+    <div id="global-quota-banner" class="hidden bg-sky-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-start gap-3">
+            <p class="text-xs sm:text-sm font-semibold flex-1">⏳ <span id="global-quota-text"></span></p>
+            <button id="btn-dismiss-quota" type="button" class="px-2.5 py-1 rounded-lg text-white text-xs font-bold" aria-label="Tutup">✕</button>
+        </div>
+    </div>
+
     <!-- Navigasi 3 Mode Produksi (Besar & Ramah Tablet Android) -->
     <div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
@@ -228,7 +248,7 @@
                         </div>
                         <textarea id="single-script-input" rows="4" maxlength="2000" placeholder="Ketik dialog Bahasa Indonesia sehari-hari di sini..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-red-500 focus:ring-2 focus:ring-red-500/20 p-4 text-base leading-relaxed outline-none"></textarea>
                         <div class="flex justify-between items-center mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-                            <span>Catatan: Efek toa/telepon/gema dilakukan saat tahap editing.</span>
+                            <span>💡 Tulis angka & nomor HP dengan huruf: "Rp15.000" → "lima belas ribu rupiah". <button type="button" class="open-help-faq underline font-semibold">Tips lain</button></span>
                             <span id="single-char-count" class="font-mono">0 / 2000</span>
                         </div>
                     </div>
@@ -662,6 +682,7 @@
                 <p class="text-slate-700 dark:text-slate-300 leading-relaxed">Semua suara di sini adalah suara bawaan Gemini, bukan tiruan suara orang sungguhan. Jangan dipakai untuk menipu, mengaku sebagai orang lain, menyebar hoaks, atau merugikan orang. Tanggung jawab atas audio yang dibuat ada di pengguna.</p>
             </div>
 
+            <p class="text-xs text-slate-500 dark:text-slate-400">💡 Buka di <b>Chrome</b>, bukan browser bawaan X/Instagram/TikTok, supaya unduhan lancar.</p>
             <p class="text-xs text-slate-500 dark:text-slate-400">🔒 API key, tokoh buatanmu, dan audio hanya tersimpan di browser perangkat ini. Tidak dikirim ke server mana pun selain langsung ke Google.</p>
 
             <div class="flex flex-col sm:flex-row gap-2 pt-1">
@@ -757,6 +778,7 @@
                     <button type="button" data-help="help-antrean" class="help-chip shrink-0 px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">📝 Antrean</button>
                     <button type="button" data-help="help-tokoh" class="help-chip shrink-0 px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">👤 Tokoh</button>
                     <button type="button" data-help="help-tips" class="help-chip shrink-0 px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">✨ Tips intonasi</button>
+                    <button type="button" data-help="help-faq" class="help-chip shrink-0 px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">💡 FAQ</button>
                     <button type="button" data-help="help-masalah" class="help-chip shrink-0 px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">🛠️ Kalau error</button>
                 </div>
             </div>
@@ -865,6 +887,20 @@ Remaja Cowok: Udah, Mak. Tadi beli gorengan.</pre>
                         <li><b>Tulis angka dan singkatan dengan huruf</b> kalau ingin dibaca dengan cara tertentu, misalnya "lima belas ribu" atau "we a" untuk WA.</li>
                         <li><b>Kalimat super pendek</b> ("PAK!", "Iya.") paling labil. Beri arah paling detail dan sisakan kuota untuk mengulang.</li>
                     </ol>
+                </section>
+
+                <section id="help-faq" class="space-y-2.5">
+                    <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">💡 Pertanyaan yang sering muncul</h4>
+                    <div class="space-y-2.5">
+                        <p><b>Bisa pakai suara saya sendiri, atau meniru suara orang tertentu?</b><br>Nggak bisa. App ini hanya memakai suara bawaan Gemini (30 pilihan). Itu juga yang membuatnya aman dari penyalahgunaan.</p>
+                        <p><b>Bisa tambah backsound atau musik?</b><br>Belum. App ini khusus membuat suara. Gabungkan dengan musik di editor video seperti CapCut atau VN.</p>
+                        <p><b>Kenapa formatnya WAV, bukan MP3?</b><br>WAV kualitasnya utuh dan bisa langsung dimasukkan ke CapCut, VN, Premiere, dan editor lain. Ukurannya memang lebih besar, tapi untuk VO pendek nggak masalah.</p>
+                        <p><b>Angka, harga, atau nomor HP dibaca aneh?</b><br>Tulis dengan huruf sesuai cara bacanya. Contoh: "Rp15.000" → "lima belas ribu rupiah", "0812-3456" → "nol delapan satu dua, tiga empat lima enam", "WA" → "we a". Singkatan dan istilah asing juga sebaiknya ditulis sesuai cara baca.</p>
+                        <p><b>Bayar nggak?</b><br>App-nya gratis. Biaya (kalau ada) hanya dari Google, sesuai pemakaian API key-mu. Di paket gratis kamu nggak ditagih, hanya dibatasi jatah harian.</p>
+                        <p><b>Boleh dipakai untuk konten komersial?</b><br>App ini tidak membatasi. Aturan pemakaian hasil suaranya mengikuti ketentuan Google untuk Gemini API, jadi cek di sana untuk kebutuhan komersial.</p>
+                        <p><b>Datanya dikirim ke mana?</b><br>Teks dikirim langsung dari browsermu ke Google untuk dibuat suaranya. Tidak ada server lain. API key, tokoh, dan audio disimpan di browser perangkatmu sendiri.</p>
+                        <p><b>Kenapa harus dibuka di Chrome?</b><br>Browser bawaan aplikasi seperti X, Instagram, dan TikTok sering memblokir unduhan dan menghapus data yang tersimpan. Chrome paling stabil.</p>
+                    </div>
                 </section>
 
                 <section id="help-masalah" class="space-y-2.5">
@@ -1403,12 +1439,14 @@ Remaja Cowok: Iya, iya. Tapi sambelnya jangan pedes ya, Mak.`;
                 info: "bg-slate-800 text-white border-slate-700"
             };
             toast.className = `pointer-events-auto px-4 py-3.5 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all duration-300 ${styles[type] || styles.info}`;
-            toast.innerHTML = `<span>${message}</span>`;
+            const span = document.createElement("span");
+            span.textContent = message;
+            toast.appendChild(span);
             container.appendChild(toast);
             setTimeout(() => {
                 toast.classList.add("opacity-0", "-translate-y-2");
                 setTimeout(() => toast.remove(), 300);
-            }, 3500);
+            }, Math.min(9000, 3500 + String(message).length * 25));
         }
 
         /**
@@ -1734,7 +1772,7 @@ Remaja Cowok: Iya, iya. Tapi sambelnya jangan pedes ya, Mak.`;
 
                 showToast(`Audisi ${candidates[0]} vs ${candidates[1]} selesai!`, "success");
             } catch (err) {
-                showToast(`Gagal audisi: ${err.message}`, "error");
+                showToast(`Gagal audisi: ${friendlyError(err.message)}`, "error");
                 document.getElementById("cand-0-status").textContent = "Gagal memproses";
                 document.getElementById("cand-1-status").textContent = "Gagal memproses";
             } finally {
@@ -2040,19 +2078,56 @@ ${formattedLines}`;
             return /per ?day|perday|daily/i.test(msg) && /quota|exceeded|limit/i.test(msg);
         }
 
+        function quotaResetTime(msg) {
+            const m = String(msg).match(/retry in\s+(?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?/i);
+            if (!m || !(m[1] || m[2] || m[3])) return "";
+            const t = new Date(Date.now() + ((+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0)) * 1000);
+            return `${String(t.getHours()).padStart(2, "0")}.${String(t.getMinutes()).padStart(2, "0")}`;
+        }
+
+        // Ubah pesan error Google (Inggris, panjang) jadi penjelasan singkat Bahasa Indonesia
+        function friendlyError(raw) {
+            const msg = String(raw || "");
+            if (isDailyQuotaError(msg)) {
+                const t = quotaResetTime(msg);
+                return `Jatah harian Gemini di akunmu sudah habis (paket gratis sekitar 10 request/hari). ${t ? `Terbuka lagi sekitar jam ${t}.` : "Reset sekitar jam 14.00–15.00 WIB."} Kalau sering mentok, aktifkan billing di Google AI Studio.`;
+            }
+            if (/quota|rate.?limit|resource.?exhausted|too many requests|\b429\b/i.test(msg)) {
+                return "Terlalu banyak request dalam waktu singkat. Tunggu sekitar 1 menit, lalu coba lagi.";
+            }
+            if (/api.?key.*(not valid|invalid)|API_KEY_INVALID|API key expired/i.test(msg)) {
+                return "API key ditolak Google. Ketuk 🔑, tempel ulang key yang lengkap (diawali AIza), lalu Tes key.";
+            }
+            if (/permission|denied|\b403\b|not enabled|has not been used/i.test(msg)) {
+                return "Akses ditolak untuk key ini. Pastikan key dibuat dari aistudio.google.com/apikey dan akunmu sudah menyetujui persyaratannya.";
+            }
+            if (/location is not supported|user location/i.test(msg)) {
+                return "Google menolak permintaan dari lokasi/jaringan ini. Coba matikan VPN lalu ulangi.";
+            }
+            if (/not found|\b404\b|is not supported for generateContent|models\//i.test(msg)) {
+                return "Model suara tidak ditemukan. Mungkin Google mengganti namanya: cek 🔑 → Pengaturan lanjutan → Nama model TTS.";
+            }
+            if (/\b5\d\d\b|internal|unavailable|overloaded|backend/i.test(msg)) {
+                return "Server Google sedang bermasalah atau sibuk. Coba lagi beberapa saat lagi.";
+            }
+            if (/kosong/i.test(msg)) {
+                return "Google tidak mengirim audio (biasanya terjadi di kalimat sangat pendek). Coba lagi, atau tambahkan arah yang lebih jelas.";
+            }
+            if (/diblokir|failed to fetch|networkerror|load failed/i.test(msg)) {
+                return "Koneksi ke Google gagal atau diblokir. Cek internet, dan pastikan app dibuka langsung di Chrome.";
+            }
+            return msg.length > 160 ? msg.slice(0, 160) + "…" : msg;
+        }
+
+        // Banner kuota global (berlaku di semua mode)
         function showQuotaResetInfo(msg) {
-            const banner = document.getElementById("batch-quota-banner");
-            const m = msg.match(/retry in\s+(?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?/i);
-            let when = "";
-            if (m && (m[1] || m[2] || m[3])) {
-                const ms = ((+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0)) * 1000;
-                const t = new Date(Date.now() + ms);
-                when = ` Kuota terbuka lagi sekitar jam ${String(t.getHours()).padStart(2, "0")}.${String(t.getMinutes()).padStart(2, "0")}.`;
-            }
-            if (banner) {
-                banner.textContent = `⏳ Jatah harian Gemini habis.${when} Yang sudah jadi aman tersimpan. Setelah itu buka lagi, muat lembarnya, pilih "Yang belum / gagal saja", lalu Generate.`;
-                banner.classList.remove("hidden");
-            }
+            // Paksa penghitung "Jatah hari ini" ke batas, karena Google sudah menolak
+            try { if (quotaRead() < 10) localStorage.setItem(STORAGE_QUOTA_KEY, JSON.stringify({ day: quotaDay(), n: 10 })); } catch (e) {}
+            quotaRender();
+            const banner = document.getElementById("global-quota-banner");
+            if (!banner) return;
+            document.getElementById("global-quota-text").textContent = friendlyError(msg);
+            banner.classList.remove("hidden");
         }
 
         async function fetchWithRetry(url, options, maxRetries = 4) {
@@ -2226,7 +2301,7 @@ ${formattedLines}`;
                     loadAudioToPlayer(item, true);
                     showToast(`Berhasil membuat ${fullFileName}!`, "success");
                 } catch (err) {
-                    showToast(`Gagal generate monolog: ${err.message}`, "error");
+                    showToast(`Gagal generate monolog: ${friendlyError(err.message)}`, "error");
                 } finally {
                     setGenerateLoading(false, "Generate Audio Monolog");
                 }
@@ -2281,7 +2356,7 @@ ${formattedLines}`;
                     loadAudioToPlayer(item, true);
                     showToast(`Berhasil membuat dialog ${fullFileName}!`, "success");
                 } catch (err) {
-                    showToast(`Gagal generate dialog: ${err.message}`, "error");
+                    showToast(`Gagal generate dialog: ${friendlyError(err.message)}`, "error");
                 } finally {
                     setGenerateLoading(false, "Generate Audio Dialog (2 Tokoh)");
                     // Cek ulang: tombol tetap terkunci kalau naskah berubah jadi >2 tokoh / bentrok selama proses
@@ -2735,11 +2810,42 @@ ${formattedLines}`;
             showToast(`${items.length} kalimat dimuat${sourceLabel ? " dari " + sourceLabel : ""}.${ok ? "" : " Ada peringatan, cek kotak kuning."}`, ok ? "success" : "warning");
         }
 
+        // Toleran terhadap hasil copy dari ChatGPT/Gemini/Claude: ```json, teks pembuka, kutip miring, koma berlebih
         function qParseJsonText(raw) {
-            let data;
-            try { data = JSON.parse(raw); } catch (e) { throw new Error("Format JSON tidak valid: " + e.message); }
-            if (!Array.isArray(data)) throw new Error("JSON harus berupa array: [ {\"file\": ..., \"tokoh\": ..., \"arah\": ..., \"teks\": ...}, ... ]");
-            return data;
+            const src = String(raw || "").replace(/^\uFEFF/, "").trim();
+            const attempts = [];
+            const add = t => { if (t && !attempts.includes(t)) attempts.push(t); };
+            add(src);
+            const fence = src.match(/```(?:json|JSON)?\s*([\s\S]*?)```/);
+            const body = fence ? fence[1].trim() : src;
+            add(body);
+            const first = body.search(/[\[{]/);
+            const last = Math.max(body.lastIndexOf("]"), body.lastIndexOf("}"));
+            const sliced = first >= 0 && last > first ? body.slice(first, last + 1) : body;
+            add(sliced);
+            const noTrailing = sliced.replace(/,\s*([\]}])/g, "$1");
+            add(noTrailing);
+            add(noTrailing.replace(/[\u201C\u201D\u201E\u201F\u2033\u00AB\u00BB]/g, '"').replace(/[\u2018\u2019\u201A\u201B\u2032]/g, "'"));
+
+            let data, lastErr;
+            for (const t of attempts) {
+                try { data = JSON.parse(t); break; } catch (e) { lastErr = e; }
+            }
+            if (data === undefined) throw new Error("Format JSON tidak valid. Pastikan isinya diawali [ dan diakhiri ], dan tiap baris berbentuk {\"file\": ..., \"tokoh\": ..., \"teks\": ...}. (" + (lastErr ? lastErr.message : "") + ")");
+            if (!Array.isArray(data)) {
+                const inner = data && (data.items || data.baris || data.lines || data.naskah || data.data);
+                if (Array.isArray(inner)) data = inner;
+                else if (data && typeof data === "object" && (data.teks || data.text)) data = [data];
+                else throw new Error("JSON harus berupa daftar: [ {\"file\": ..., \"tokoh\": ..., \"arah\": ..., \"teks\": ...}, ... ]");
+            }
+            // terima juga nama kolom versi Inggris
+            return data.map(r => ({
+                file: r.file ?? r.nama_file ?? r.filename,
+                tokoh: r.tokoh ?? r.speaker ?? r.character,
+                arah: r.arah ?? r.direction,
+                konteks: r.konteks ?? r.context,
+                teks: r.teks ?? r.text
+            }));
         }
 
         // --- request TTS: satu kalimat, maksimal 3x coba ulang ---
@@ -2881,17 +2987,18 @@ ${formattedLines}`;
                     // Jatah HARIAN habis: coba ulang tidak akan berhasil sampai kuota reset
                     if (err.daily) {
                         showQuotaResetInfoQueue(err.message);
+                        showQuotaResetInfo(err.message);
                         it.error = "Jatah harian Gemini habis.";
                         break;
                     }
                     if (err.retryable && attempt < maxRetry) {
                         const wait = 4000 * (attempt + 1);
-                        it.error = `Percobaan ${attempt + 1} gagal (${err.message.slice(0, 80)}). Coba lagi dalam ${wait / 1000} detik… (${attempt + 1}/${maxRetry})`;
+                        it.error = `Percobaan ${attempt + 1} gagal: ${friendlyError(err.message)} Coba lagi dalam ${wait / 1000} detik… (${attempt + 1}/${maxRetry})`;
                         renderQueue();
                         await sleepMs(wait);
                         continue;
                     }
-                    it.error = attempt > 0 ? `Gagal setelah ${attempt} kali coba ulang: ${err.message}` : err.message;
+                    it.error = attempt > 0 ? `Gagal setelah ${attempt} kali coba ulang. ${friendlyError(err.message)}` : friendlyError(err.message);
                     break;
                 }
             }
@@ -3454,6 +3561,39 @@ ${formattedLines}`;
             openHelp("help-start");
         });
         ["btn-close-help", "btn-done-help"].forEach(id => document.getElementById(id).addEventListener("click", () => helpModal.classList.add("hidden")));
+
+        /**
+         * ============ DETEKSI BROWSER BAWAAN APLIKASI & BANNER KUOTA ============
+         */
+        (function () {
+            const ua = navigator.userAgent || "";
+            const inApp = /FBAN|FBAV|FB_IAB|Instagram|Twitter|TwitterAndroid|XApp|TikTok|musical_ly|BytedanceWebview|Line\/|Snapchat|Threads|; wv\)/i.test(ua);
+            let dismissed = false;
+            try { dismissed = sessionStorage.getItem("suaranusantara_inapp_dismissed") === "1"; } catch (e) {}
+            const banner = document.getElementById("inapp-banner");
+            const url = location.href.split("#")[0];
+            if (inApp && !dismissed) banner.classList.remove("hidden");
+
+            const chromeBtn = document.getElementById("btn-open-chrome");
+            if (/Android/i.test(ua) && /^https?:/.test(url)) {
+                chromeBtn.href = `intent://${url.replace(/^https?:\/\//, "")}#Intent;scheme=https;package=com.android.chrome;end`;
+            } else {
+                chromeBtn.href = url;
+                chromeBtn.target = "_blank";
+                chromeBtn.textContent = "Buka di browser";
+            }
+            document.getElementById("btn-copy-link").addEventListener("click", async () => {
+                try { await navigator.clipboard.writeText(url); showToast("Link disalin. Tempel di Chrome.", "success"); }
+                catch (e) { showToast(`Salin manual: ${url}`, "info"); }
+            });
+            document.getElementById("btn-dismiss-inapp").addEventListener("click", () => {
+                banner.classList.add("hidden");
+                try { sessionStorage.setItem("suaranusantara_inapp_dismissed", "1"); } catch (e) {}
+            });
+            document.getElementById("btn-dismiss-quota").addEventListener("click", () =>
+                document.getElementById("global-quota-banner").classList.add("hidden"));
+            document.querySelectorAll(".open-help-faq").forEach(b => b.addEventListener("click", () => openHelp("help-faq")));
+        })();
 
         window.addEventListener("DOMContentLoaded", init);
     </script>
